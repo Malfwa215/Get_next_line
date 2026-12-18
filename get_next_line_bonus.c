@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: admoufle <admoufle@student.42.fr>          +#+  +:+       +#+        */
+/*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 13:08:41 by admoufle          #+#    #+#             */
-/*   Updated: 2025/04/24 13:08:44 by admoufle         ###   ########.fr       */
+/*   Updated: 2026/12/18 23:38:28 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,8 @@ int	join_t_buf(t_buf **begin, char **stash, char **line)
 	if (!*line)
 	{
 		line = NULL;
-		free(stash);
-		stash = NULL;
+		free(*stash);
+		*stash = NULL;
 		return (free_lst(begin), -1);
 	}
 	cpy(stash, line, tmp);
@@ -74,7 +74,7 @@ int	check_stash(char **stash, char	**line, char *new_stash, int i)
 		return (0);
 	*line = malloc(sizeof(char) * (i + 2));
 	if (!*line)
-		return (free(stash), -1);
+		return (free(*stash), -1);
 	ft_strlcpy(*line, *stash, i + 2);
 	if ((*stash)[i + 1] == 0)
 	{
@@ -84,7 +84,7 @@ int	check_stash(char **stash, char	**line, char *new_stash, int i)
 	}
 	new_stash = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!new_stash)
-		return (free(*line), free(stash), -1);
+		return (free(*line), free(*stash), -1);
 	ft_strlcpy(new_stash, &((*stash)[i + 1]), BUFFER_SIZE + 1);
 	free(*stash);
 	*stash = new_stash;
