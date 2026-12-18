@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: admoufle <admoufle@student.42.fr>          +#+  +:+       +#+        */
+/*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 13:08:27 by admoufle          #+#    #+#             */
-/*   Updated: 2025/04/24 14:24:01 by admoufle         ###   ########.fr       */
+/*   Updated: 2026/12/18 23:40:11 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,6 @@ int	join_t_buf(t_buf **begin, char **stash, char **line)
 	*line = malloc(sizeof(char) * (BUFFER_SIZE * i + 1));
 	if (!*line)
 	{
-		line = NULL;
 		free(*stash);
 		*stash = NULL;
 		return (free_lst(begin), -1);

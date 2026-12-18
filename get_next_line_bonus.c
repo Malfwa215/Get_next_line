@@ -6,7 +6,7 @@
 /*   By: me <me@student.42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/24 13:08:41 by admoufle          #+#    #+#             */
-/*   Updated: 2026/12/18 23:38:28 by me               ###   ########.fr       */
+/*   Updated: 2026/12/18 23:39:58 by me               ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,6 @@ int	join_t_buf(t_buf **begin, char **stash, char **line)
 	*line = malloc(sizeof(char) * (BUFFER_SIZE * i + 1));
 	if (!*line)
 	{
-		line = NULL;
 		free(*stash);
 		*stash = NULL;
 		return (free_lst(begin), -1);
