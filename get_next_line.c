@@ -55,7 +55,7 @@ int	join_t_buf(t_buf **begin, char **stash, char **line)
 	if (i == 0)
 		return (0);
 	*line = malloc(sizeof(char) * (BUFFER_SIZE * i + 1));
-	if (!line)
+	if (!*line)
 	{
 		line = NULL;
 		free(stash);
